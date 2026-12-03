@@ -305,6 +305,7 @@ class Embedding
 		catch (InvalidFulltextSyntax $e) {
 			Api\Json\Response::get()->message($e->getMessage(), 'error');
 			$filter[] = Api\Db\SqlFragment::raw('0=1');  // never true --> finds nothing
+			$criteria = null;
 			if (self::$log_level) error_log(__METHOD__."(app='$app', criteria='$criteria_in', ...) returning true --> Fulltext syntax error");
 			return true;
 		}

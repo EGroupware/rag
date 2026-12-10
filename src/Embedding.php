@@ -15,8 +15,6 @@ use EGroupware\Api;
 use EGroupware\Api\Db\Exception\InvalidSql;
 use OpenAI;
 
-require_once __DIR__.'/../vendor/autoload.php';
-
 class Embedding
 {
 	const APP = 'rag';

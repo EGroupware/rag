@@ -113,8 +113,6 @@ class EmbeddingSearchEmbeddingsReturnAllFallbackTest extends Api\LoggedInTest
 
 	private function embeddingWithFakeClient(array $queryEmbedding) : Embedding
 	{
-		// construct Embedding first: its file's require_once '../vendor/autoload.php' is what
-		// registers the \OpenAI autoloader (see EmbeddingSearchEmbeddingsTest.php's docblock)
 		$embedding = new Embedding();
 
 		$httpClient = new class($queryEmbedding) implements ClientInterface {

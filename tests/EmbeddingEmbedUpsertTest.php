@@ -81,10 +81,6 @@ class EmbeddingEmbedUpsertTest extends Api\LoggedInTest
 
 	private function embeddingWithFakeClient() : Embedding
 	{
-		// construct Embedding first: its file's require_once '../vendor/autoload.php' is what
-		// registers the \OpenAI autoloader in the first place - referencing \OpenAI::factory()
-		// first (e.g. if this is the process's very first touch of anything rag-related) fails
-		// with "Class OpenAI not found"
 		$embedding = new Embedding();
 
 		$httpClient = new class implements ClientInterface {
